@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختيار الصديق – معهد الأمين</title>
+<link rel="icon" href="https://res.cloudinary.com/difo1j3ol/image/upload/v1778521078/%D8%A7%D9%84%D9%84%D9%88%D8%BA%D9%88_anabeh.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFFDF8;
+  --sand:#F6EFE0;
+  --gold:#C8970A;
+  --gold-soft:#E8C86A;
+  --teal:#4DB8B3;
+  --teal-deep:#2F8A86;
+  --ink:#2B2118;
+  --ink-soft:#6B5C4A;
+  --line:#E9DCC0;
+  --green:#3F9D5A;
+  --red:#C0483C;
+  --shadow:0 6px 20px rgba(43,33,24,.10);
+  --radius:18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Tajawal',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.7;
+  min-height:100vh;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ====== شريط التنقّل ====== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,253,248,.96);
+  backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--line);
+  padding:8px 12px;
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+}
+.navbtn{
+  font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;
+  background:transparent;color:var(--ink-soft);
+  border:2px solid transparent;border-radius:999px;
+  padding:8px 16px;cursor:pointer;transition:all .2s;
+}
+.navbtn:hover{background:var(--sand);color:var(--ink)}
+.navbtn.active{background:var(--gold);color:#fff;box-shadow:var(--shadow)}
+.navbtn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.navbtn[disabled]{opacity:.4;cursor:not-allowed}
+
+/* ====== الحاويات ====== */
+.screen{display:none;max-width:760px;margin:0 auto;padding:24px 18px 60px}
+.screen.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ====== الرئيسية ====== */
+.logo-wrap{display:flex;justify-content:flex-start;align-items:center;margin-bottom:14px}
+.logo{height:84px;width:auto;max-width:60%;object-fit:contain}
+@media (max-width:520px){ .logo{height:62px} }
+.title{
+  font-family:'Amiri',serif;font-weight:700;
+  font-size:clamp(2.2rem,8vw,3.4rem);
+  text-align:center;color:var(--ink);line-height:1.3;margin-bottom:4px;
+}
+.title-rule{
+  width:120px;height:4px;margin:14px auto 26px;border-radius:99px;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+}
+.hadith{
+  background:var(--sand);border:2px solid var(--line);
+  border-right:8px solid var(--gold);
+  border-radius:var(--radius);padding:22px 20px;text-align:center;margin-bottom:28px;
+}
+.hadith p{font-family:'Amiri',serif;font-size:clamp(1.3rem,5vw,1.8rem);font-weight:700;line-height:1.9}
+.hadith span{display:block;margin-top:10px;font-family:'Tajawal',sans-serif;font-size:.85rem;color:var(--ink-soft);font-weight:500}
+
+.lesson-list{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+.lesson-card{
+  display:flex;align-items:center;gap:14px;text-align:right;width:100%;
+  background:#fff;border:2px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px;cursor:pointer;font-family:'Tajawal',sans-serif;
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.lesson-card:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:var(--shadow)}
+.lesson-card:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.lesson-card .ic{font-size:1.9rem;flex-shrink:0}
+.lesson-card .tx b{display:block;font-size:1.1rem;font-weight:800;color:var(--ink)}
+.lesson-card .tx small{color:var(--ink-soft);font-size:.9rem}
+.lesson-card.locked{opacity:.55;cursor:not-allowed}
+.lesson-card.locked:hover{transform:none;border-color:var(--line);box-shadow:none}
+
+.note{text-align:center;color:var(--ink-soft);font-size:.9rem}
+
+/* ====== الأزرار ====== */
+.btn{
+  font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;
+  border:none;border-radius:999px;padding:13px 30px;cursor:pointer;
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+/* ====== المراجعة ====== */
+.lang-switch{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
+.lang-switch button{
+  font-family:'Tajawal',sans-serif;font-weight:700;font-size:.95rem;
+  border:2px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:7px 20px;cursor:pointer;transition:all .2s;
+}
+.lang-switch button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.lang-switch button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.word-card{
+  background:#fff;border:2px solid var(--line);border-radius:var(--radius);
+  padding:20px;margin-bottom:14px;transition:box-shadow .3s,border-color .3s;
+}
+.word-card.flash{border-color:var(--gold);box-shadow:0 0 0 5px rgba(200,151,10,.18)}
+.wc-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.wc-word{font-family:'Amiri',serif;font-size:2rem;font-weight:700;color:var(--gold)}
+.wc-de{font-size:1rem;font-weight:700;color:var(--teal-deep);font-family:'Tajawal',sans-serif}
+.wc-mean{font-size:1.1rem;font-weight:500}
+.wc-ctx{
+  margin-top:10px;padding:10px 14px;background:var(--sand);border-radius:12px;
+  font-family:'Amiri',serif;font-size:1.2rem;font-weight:700;color:var(--ink);
+}
+.speak{
+  background:var(--sand);border:2px solid var(--line);border-radius:50%;
+  width:40px;height:40px;font-size:1.1rem;cursor:pointer;flex-shrink:0;
+  display:grid;place-items:center;transition:background .2s,transform .15s;
+}
+.speak:hover{background:var(--gold-soft);transform:scale(1.08)}
+.speak:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.speak.playing{background:var(--gold);border-color:var(--gold);animation:ring 1s ease-in-out infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(200,151,10,.5)}50%{box-shadow:0 0 0 10px rgba(200,151,10,0)}}
+.q-speak-lg{width:52px;height:52px;font-size:1.4rem}
+
+/* ====== التمرين ====== */
+.bar{height:10px;background:var(--sand);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px;transition:width .4s ease}
+.meta{display:flex;justify-content:space-between;font-size:.88rem;color:var(--ink-soft);font-weight:700;margin-bottom:20px}
+
+.q-card{
+  background:#fff;border:2px solid var(--line);border-radius:24px;
+  padding:26px 20px;text-align:center;box-shadow:var(--shadow);
+}
+.q-label{font-size:.95rem;color:var(--ink-soft);font-weight:700;margin-bottom:12px}
+.q-word{
+  font-family:'Amiri',serif;font-weight:700;color:var(--gold);
+  font-size:clamp(2.6rem,11vw,4rem);line-height:1.4;
+}
+.q-top{display:flex;align-items:center;justify-content:center;gap:14px}
+.q-ctx{
+  margin:12px auto 0;max-width:520px;padding:10px 16px;
+  background:var(--sand);border-radius:14px;
+  font-family:'Amiri',serif;font-size:clamp(1.05rem,4.5vw,1.35rem);font-weight:700;
+}
+.options{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.opt{
+  font-family:'Tajawal',sans-serif;font-size:1.12rem;font-weight:700;
+  background:var(--cream);color:var(--ink);
+  border:2px solid var(--line);border-radius:16px;
+  padding:16px 18px;cursor:pointer;text-align:center;
+  transition:transform .15s,border-color .2s,background .2s,opacity .3s;
+}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--teal);background:#fff}
+.opt:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.opt.correct{background:var(--green);color:#fff;border-color:var(--green);animation:pop .4s}
+.opt.wrong{background:#fff;color:#9a8f83;border-color:var(--line);opacity:.4;cursor:not-allowed;animation:shake .4s}
+.opt:disabled{cursor:default}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+.feedback{
+  min-height:56px;margin-top:18px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;
+}
+.fb-text{font-size:1.25rem;font-weight:800;font-family:'Tajawal',sans-serif}
+.fb-text.ok{color:var(--green)}
+.fb-text.no{color:var(--red)}
+.fb-hint{font-size:.95rem;color:var(--ink-soft);font-weight:500}
+
+/* ====== النتيجة ====== */
+.result{text-align:center;padding:20px 0}
+.result h2{font-family:'Amiri',serif;font-size:2.2rem;margin-bottom:6px}
+.stars{display:flex;gap:12px;justify-content:center;margin:22px 0}
+.star{font-size:3rem;opacity:.18;transform:scale(.5);transition:all .5s cubic-bezier(.2,1.4,.4,1)}
+.star.lit{opacity:1;transform:scale(1)}
+.score-line{font-size:1.15rem;font-weight:700;color:var(--ink-soft)}
+.missed{
+  margin:20px auto 0;max-width:520px;background:var(--sand);
+  border-radius:var(--radius);padding:14px 18px;text-align:right;
+}
+.missed b{display:block;margin-bottom:6px;font-size:.95rem;color:var(--ink-soft)}
+.missed span{
+  display:inline-block;font-family:'Amiri',serif;font-size:1.25rem;font-weight:700;
+  background:#fff;border:2px solid var(--line);border-radius:10px;padding:3px 12px;margin:4px 4px 0 0;
+}
+
+/* ====== الاحتفال ====== */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.conf{position:absolute;top:-8%;font-size:1.7rem;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg);opacity:.1}}
+
+/* ====== الشرح بالألمانية ====== */
+.de-bar{display:flex;justify-content:center;margin:0 0 12px}
+.de-btn{
+  font-family:'Tajawal',sans-serif;font-weight:700;font-size:.9rem;
+  background:#fff;border:2px solid var(--line);border-radius:999px;
+  padding:6px 18px;cursor:pointer;color:var(--ink-soft);transition:all .2s;
+}
+.de-btn:hover{border-color:var(--teal);color:var(--ink)}
+.de-btn.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.de-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.de-panel{
+  display:none;direction:ltr;text-align:left;
+  font-family:'Tajawal',sans-serif;font-size:.95rem;line-height:1.65;
+  background:#F1F8F8;border:2px solid #CFE7E5;border-left:6px solid var(--teal);
+  border-radius:14px;padding:12px 16px;margin-bottom:16px;color:#1F3F3D;
+}
+.de-panel b{display:block;margin-bottom:4px;color:var(--teal-deep);font-weight:800}
+
+/* ====== شارة نوع السؤال ====== */
+.qtype{
+  display:inline-block;background:var(--gold);color:#fff;
+  font-family:'Tajawal',sans-serif;font-size:.82rem;font-weight:800;
+  padding:4px 16px;border-radius:999px;margin-bottom:12px;
+}
+.q-prompt{
+  font-family:'Amiri',serif;font-weight:700;
+  font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.6;
+}
+
+/* ====== التمرين الثاني: ترتيب الجمل ====== */
+.slots{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  min-height:74px;margin-top:20px;padding:14px 12px;
+  background:var(--sand);border:2px dashed #D9C9A6;border-radius:18px;
+}
+.slots.shake{animation:shake .4s}
+.slot{
+  min-width:66px;min-height:50px;padding:6px 14px;
+  border:2px dashed #CBBFA8;border-radius:12px;background:#fff;
+  display:grid;place-items:center;cursor:pointer;
+  font-family:'Amiri',serif;font-size:1.45rem;font-weight:700;color:var(--ink);
+  transition:background .2s,border-color .2s,color .2s,transform .15s;
+}
+.slot.filled{border-style:solid;border-color:var(--teal)}
+.slot.filled:hover{transform:translateY(-2px)}
+.slot.ok{background:var(--green);border-color:var(--green);color:#fff;cursor:default;animation:pop .35s}
+.slot:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px;min-height:52px}
+.chip{
+  font-family:'Amiri',serif;font-size:1.45rem;font-weight:700;
+  background:var(--cream);color:var(--ink);
+  border:2px solid var(--line);border-radius:12px;
+  padding:8px 18px;cursor:pointer;
+  transition:transform .15s,border-color .2s,background .2s;
+}
+.chip:hover{transform:translateY(-3px);border-color:var(--gold);background:#fff}
+.chip:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hint-line{margin-top:14px;font-size:.9rem;color:var(--ink-soft);font-weight:500}
+
+@media (max-width:520px){
+  .slot,.chip{font-size:1.2rem;padding:6px 12px}
+  .slot{min-width:56px;min-height:46px}
+}
+
+@media (max-width:520px){
+  .screen{padding:18px 14px 50px}
+  .q-card{padding:20px 14px}
+  .opt{font-size:1.02rem;padding:14px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .star{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <button class="navbtn active" id="nav-home" onclick="go('home')">🏠 الرئيسية</button>
+  <button class="navbtn" id="nav-review" onclick="go('review')">📖 المراجعة</button>
+  <button class="navbtn" id="nav-ex1" onclick="startExercise(false)">✏️ التمرين الأوّل</button>
+  <button class="navbtn" id="nav-ex2" onclick="startArrange()">🧩 التمرين الثاني</button>
+  <button class="navbtn" id="nav-ex3" onclick="startQuiz()">🎯 التمرين الثالث</button>
+</nav>
+
+<!-- ============ الرئيسية ============ -->
+<section class="screen on" id="home">
+  <div class="logo-wrap">
+    <img class="logo" src="https://res.cloudinary.com/difo1j3ol/image/upload/v1778521078/%D8%A7%D9%84%D9%84%D9%88%D8%BA%D9%88_anabeh.png" alt="معهد الأمين">
+  </div>
+  <h1 class="title">اخْتِيارُ الصَّديق</h1>
+  <div class="title-rule"></div>
+
+  <div class="hadith">
+    <p>«المَرْءُ على دِينِ خَليلِهِ،<br>فَلْيَنْظُرْ أَحَدُكُمْ مَنْ يُخالِلُ»</p>
+    <span>حديث شريف</span>
+  </div>
+
+  <div class="lesson-list">
+    <button class="lesson-card" onclick="go('review')">
+      <span class="ic">📖</span>
+      <span class="tx"><b>المراجعة</b><small>معاني الكلمات مع الشرح بالعربية والألمانية</small></span>
+    </button>
+    <button class="lesson-card" onclick="startExercise(false)">
+      <span class="ic">✏️</span>
+      <span class="tx"><b>التمرين الأوّل — معاني الكلمات</b><small>ستّ كلمات، ولكلِّ كلمةٍ ثلاثةُ خيارات</small></span>
+    </button>
+    <button class="lesson-card" onclick="startArrange()">
+      <span class="ic">🧩</span>
+      <span class="tx"><b>التمرين الثاني — رتّب الجُمَل</b><small>ثلاث جُمَل، رتّب كلماتها واسمعها بصوت المعلّم</small></span>
+    </button>
+    <button class="lesson-card" onclick="startQuiz()">
+      <span class="ic">🎯</span>
+      <span class="tx"><b>التمرين الثالث — اختر الكلمة المناسبة</b><small>المعنى والضدّ والجمع</small></span>
+    </button>
+  </div>
+
+  <p class="note">ابدأ بالمراجعة إذا كانت الكلمات جديدة عليك، ثم انتقل إلى التمرين.</p>
+</section>
+
+<!-- ============ المراجعة ============ -->
+<section class="screen" id="review">
+  <h2 class="title" style="font-size:clamp(1.8rem,6vw,2.4rem)">المُراجَعة</h2>
+  <div class="title-rule"></div>
+
+  <div class="hadith">
+    <p>«المَرْءُ على دِينِ خَليلِهِ،<br>فَلْيَنْظُرْ أَحَدُكُمْ مَنْ يُخالِلُ»</p>
+    <span id="hadith-note">حديث شريف — ومنه جاءت كلمتا «المَرْء» و«يُخالِل»</span>
+  </div>
+
+  <div class="lang-switch">
+    <button id="lang-ar" class="on" onclick="setLang('ar')">العربية</button>
+    <button id="lang-de" onclick="setLang('de')">Deutsch</button>
+  </div>
+
+  <div id="review-list"></div>
+
+  <div class="btn-row">
+    <button class="btn btn-gold" onclick="startExercise(false)">✏️ ابدأ التمرين</button>
+    <button class="btn btn-ghost" onclick="go('home')">🏠 الرئيسية</button>
+  </div>
+</section>
+
+<!-- ============ التمرين ============ -->
+<section class="screen" id="exercise">
+  <div class="bar"><i id="bar-fill"></i></div>
+  <div class="meta">
+    <span id="meta-count">الكلمة ١ من ٦</span>
+    <span id="meta-score">النقاط: ٠</span>
+  </div>
+
+  <div class="de-bar"><button class="de-btn" onclick="toggleDe()">🇩🇪 Auf Deutsch</button></div>
+  <div class="de-panel" id="de-panel1"></div>
+
+  <div class="q-card">
+    <p class="q-label">ما مَعْنى هذِهِ الكَلِمَة؟</p>
+    <div class="q-top">
+      <span class="q-word" id="q-word">—</span>
+      <button class="speak q-speak-lg" id="q-speak" onclick="speakCurrent()" aria-label="استمع إلى الكلمة بصوت المعلّم">🔊</button>
+    </div>
+    <p class="q-ctx" id="q-ctx">—</p>
+
+    <div class="options" id="options"></div>
+
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="go('review')">📖 المراجعة</button>
+    <button class="btn btn-ghost" onclick="go('home')">🏠 الرئيسية</button>
+  </div>
+</section>
+
+<!-- ============ التمرين الثاني: ترتيب الجمل ============ -->
+<section class="screen" id="exercise2">
+  <div class="bar"><i id="bar2-fill"></i></div>
+  <div class="meta">
+    <span id="meta2-count">الجملة ١ من ٣</span>
+    <span id="meta2-score">النقاط: ٠</span>
+  </div>
+
+  <div class="de-bar"><button class="de-btn" onclick="toggleDe()">🇩🇪 Auf Deutsch</button></div>
+  <div class="de-panel" id="de-panel2"></div>
+
+  <div class="q-card">
+    <p class="q-label">رَتِّبِ الكَلِماتِ لِتُكَوِّنَ جُمْلَةً صَحيحَة</p>
+    <div class="q-top">
+      <button class="speak q-speak-lg" id="s-speak" onclick="playSentence()" aria-label="استمع إلى الجملة بصوت المعلّم">🔊</button>
+    </div>
+
+    <div class="slots" id="slots"></div>
+    <div class="bank" id="bank"></div>
+    <p class="hint-line">انْقُرْ عَلى الكَلِمَةِ لِتَضَعَها — وانْقُرْ عَلَيْها في مَكانِها لِتُعيدَها</p>
+
+    <div class="feedback" id="feedback2"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="go('review')">📖 المراجعة</button>
+    <button class="btn btn-ghost" onclick="go('home')">🏠 الرئيسية</button>
+  </div>
+</section>
+
+<!-- ============ التمرين الثالث: اختر الكلمة المناسبة ============ -->
+<section class="screen" id="exercise3">
+  <div class="bar"><i id="bar3-fill"></i></div>
+  <div class="meta">
+    <span id="meta3-count">السؤال ١ من ٣</span>
+    <span id="meta3-score">النقاط: ٠</span>
+  </div>
+
+  <div class="de-bar"><button class="de-btn" onclick="toggleDe()">🇩🇪 Auf Deutsch</button></div>
+  <div class="de-panel" id="de-panel3"></div>
+
+  <div class="q-card">
+    <span class="qtype" id="q3-type">المَعْنى</span>
+    <p class="q-prompt" id="q3-prompt">—</p>
+
+    <div class="options" id="options3"></div>
+    <div class="feedback" id="feedback3"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="go('review')">📖 المراجعة</button>
+    <button class="btn btn-ghost" onclick="go('home')">🏠 الرئيسية</button>
+  </div>
+</section>
+
+<!-- ============ النتيجة ============ -->
+<section class="screen" id="result">
+  <div class="result">
+    <h2 id="res-title">أحسنتَ!</h2>
+    <p class="score-line" id="res-score"></p>
+    <div class="stars">
+      <span class="star" id="s1">⭐</span>
+      <span class="star" id="s2">⭐</span>
+      <span class="star" id="s3">⭐</span>
+    </div>
+    <p class="score-line" id="res-msg"></p>
+    <div id="res-missed"></div>
+    <div class="btn-row" id="res-buttons"></div>
+  </div>
+</section>
+
+<div id="confetti"></div>
+
+<script>
+/* ==================== المحتوى ==================== */
+const WORDS = [
+  {
+    id:'hikma',
+    word:'حِكْمَة',
+    ctx:'حِكْمَةٌ قالَتْها لي أُمّي',
+    de:'die Weisheit',
+    audio:'https://res.cloudinary.com/difo1j3ol/video/upload/v1787848225/%D8%AD%D9%83%D9%85%D8%A9_likngj.mp4',
+    correct:'قَوْلٌ حَكيم',
+    options:['قَوْلٌ حَكيم','قِصَّةٌ قَصيرة','سُؤالٌ صَعْب'],
+    meanAr:'قَوْلٌ حَكيمٌ قَصيرٌ فيهِ فائِدَةٌ ونَصيحَة.',
+    meanDe:'Ein kurzer, weiser Satz, der einen guten Rat enthält.'
+  },
+  {
+    id:'yukhalil',
+    word:'يُخالِل',
+    ctx:'فَلْيَنْظُرْ أَحَدُكُمْ مَنْ يُخالِل',
+    de:'sich anfreunden',
+    audio:'https://res.cloudinary.com/difo1j3ol/video/upload/v1787848225/%D9%8A%D8%AE%D8%A7%D9%84%D9%84_yrycnw.mp4',
+    correct:'يُصاحِب',
+    options:['يُصاحِب','يُخالِفُ ويُعارِض','يَبْتَعِدُ عَنِ النّاس'],
+    meanAr:'يَتَّخِذُهُ صَديقًا قَريبًا ويُصاحِبُه.',
+    meanDe:'Sich jemanden zum engen Freund nehmen.'
+  },
+  {
+    id:'nasihan',
+    word:'ناصِحاً',
+    ctx:'الصَّديقُ الحَقيقيُّ يَكونُ ناصِحاً لِصَديقِه',
+    de:'ratgebend',
+    audio:'https://res.cloudinary.com/difo1j3ol/video/upload/v1787848225/%D9%86%D8%A7%D8%B5%D8%AD%D8%A7_pwxtqw.mp4',
+    correct:'يَدُلُّكَ عَلى الخَيْر',
+    options:['يَدُلُّكَ عَلى الخَيْر','ناجِحاً في عَمَلِه','يَطْلُبُ المُساعَدة'],
+    meanAr:'يَدُلُّكَ عَلى الخَيْرِ ويُحَذِّرُكَ مِنَ الشَّرّ.',
+    meanDe:'Jemand, der dir zum Guten rät und dich vor Schlechtem warnt.'
+  },
+  {
+    id:'suluk',
+    word:'السُّلوك',
+    ctx:'السُّلوكُ الحَسَنُ يُحَبِّبُ النّاسَ فيك',
+    de:'das Verhalten',
+    audio:'https://res.cloudinary.com/difo1j3ol/video/upload/v1787848225/%D8%A7%D9%84%D8%B3%D9%84%D9%88%D9%83_mfnqxs.mp4',
+    correct:'التَّصَرُّف',
+    options:['التَّصَرُّف','الطَّريقُ الطَّويل','الكَلامُ الجَميل'],
+    meanAr:'طَريقَةُ تَصَرُّفِ الإنْسانِ مَعَ النّاس.',
+    meanDe:'Die Art, wie sich ein Mensch gegenüber anderen verhält.'
+  },
+  {
+    id:'almar',
+    word:'المَرْء',
+    ctx:'المَرْءُ عَلى دينِ خَليلِه',
+    de:'der Mensch',
+    audio:'https://res.cloudinary.com/difo1j3ol/video/upload/v1787848224/%D8%A7%D9%84%D9%85%D8%B1%D8%A1_e4nemd.mp4',
+    correct:'الإنْسان',
+    options:['الإنْسان','المِرْآةُ الَّتي نَنْظُرُ فيها','الطِّفْلُ الصَّغير'],
+    meanAr:'الإنْسانُ، أيُّ واحِدٍ مِنَ النّاس.',
+    meanDe:'Der Mensch – irgendein Mensch.'
+  },
+  {
+    id:'salihan',
+    word:'صالِحاً',
+    ctx:'عَلى المَرْءِ أَنْ يَكونَ صالِحاً',
+    de:'rechtschaffen',
+    audio:'https://res.cloudinary.com/difo1j3ol/video/upload/v1787848139/%D8%B5%D8%A7%D9%84%D8%AD%D8%A7_h9qycu.mp4',
+    correct:'يَعْمَلُ الخَيْر',
+    options:['يَعْمَلُ الخَيْر','يُصْلِحُ الأَشْياءَ المَكْسورة','قَوِيّاً في جِسْمِه'],
+    meanAr:'مَنْ يَعْمَلُ الخَيْرَ ويَبْتَعِدُ عَنِ الشَّرّ.',
+    meanDe:'Jemand, der Gutes tut und Schlechtes meidet.'
+  }
+];
+
+const SENTENCES = [
+  {
+    id:'sen1',
+    words:['المَرْءُ','عَلى','دينِ','خَليلِه'],
+    de:'Der Mensch folgt dem Glauben seines engen Freundes.',
+    audio:'https://res.cloudinary.com/difo1j3ol/video/upload/v1787849467/%D8%A7%D9%84%D9%85%D8%B1%D8%A1_%D8%B9%D9%84%D9%89_%D8%AF%D9%8A%D9%86_yk3har.mp4'
+  },
+  {
+    id:'sen2',
+    words:['يَجِبُ','عَلَيْنا','اخْتِيارُ','الصَّديقِ','الصّالِح'],
+    de:'Wir müssen einen guten Freund wählen.',
+    audio:'https://res.cloudinary.com/difo1j3ol/video/upload/v1787849466/%D9%8A%D8%AC%D8%A8_%D8%B9%D9%84%D9%8A%D9%86%D8%A7_%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1_tr7ubr.mp4'
+  },
+  {
+    id:'sen3',
+    words:['يَجِبُ','عَلَيْنا','أَنْ','نُحْسِنَ','اخْتِيارَ','الصَّديق'],
+    de:'Wir müssen den Freund gut auswählen.',
+    audio:'https://res.cloudinary.com/difo1j3ol/video/upload/v1787849467/%D9%8A%D8%AC%D8%A8_%D8%B9%D9%84%D9%8A%D9%86%D8%A7_%D8%A7%D9%86_x8qpvt.mp4'
+  }
+];
+
+const QUIZ = [
+  {
+    id:'q1', type:'المَعْنى',
+    prompt:'ما مَعْنى كَلِمَةِ «خَليلِه»؟',
+    correct:'صَديقِه',
+    options:['صَديقِه','عَدُوِّه','أَخيه'],
+    de:'Was bedeutet das Wort „خَليلِه"? Tippe auf die richtige Bedeutung.'
+  },
+  {
+    id:'q2', type:'الضِّدّ',
+    prompt:'ما ضِدُّ كَلِمَةِ «حَسَن»؟',
+    correct:'قَبيح',
+    options:['قَبيح','جَميل','مَأْلوف'],
+    de:'Was ist das Gegenteil von „حَسَن" (gut, schön)? Achtung: gesucht ist das Gegenteil – nicht ein Wort mit ähnlicher Bedeutung!'
+  },
+  {
+    id:'q3', type:'الجَمْع',
+    prompt:'ما جَمْعُ كَلِمَةِ «سُلوك»؟',
+    correct:'سُلوكِيّات',
+    options:['سُلوكِيّات','أَخْلاقِيّات','مُعامَلات'],
+    de:'Wie lautet die Mehrzahl (Plural) von „سُلوك" (das Verhalten)? Alle drei Wörter sind echte Pluralformen – aber nur eine gehört zu diesem Wort.'
+  }
+];
+
+const PRAISE = ['Super!','Richtig!','Klasse!','Perfekt!','Bravo!','Genau!'];
+const ENCOURAGE = [
+  'Fast! Versuch es nochmal!',
+  'Nicht ganz – du schaffst das! 💪',
+  'Guter Versuch! Denk nochmal nach.',
+  'Noch ein Versuch – du bist nah dran!',
+  'Leider nicht. Probier eine andere Antwort!'
+];
+const AR_NUM = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const toAr = n => String(n).split('').map(d => AR_NUM[+d]).join('');
+
+/* ==================== الحالة ==================== */
+let lang = 'ar';
+let queue = [], idx = 0, score = 0, tries = 0, missed = [], locked = false;
+
+/* ==================== التنقّل ==================== */
+function go(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.navbtn').forEach(b => b.classList.remove('active'));
+  if(id === 'home')    document.getElementById('nav-home').classList.add('active');
+  if(id === 'review')  document.getElementById('nav-review').classList.add('active');
+  if(id === 'exercise')document.getElementById('nav-ex1').classList.add('active');
+  if(id === 'exercise2')document.getElementById('nav-ex2').classList.add('active');
+  if(id === 'exercise3')document.getElementById('nav-ex3').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ==================== المراجعة ==================== */
+function buildReview(){
+  const box = document.getElementById('review-list');
+  box.innerHTML = WORDS.map(w => `
+    <div class="word-card" id="rev-${w.id}">
+      <div class="wc-head">
+        <span class="wc-word">${w.word}</span>
+        <button class="speak" onclick="playWord('${w.id}', this)" aria-label="استمع إلى الكلمة بصوت المعلّم">🔊</button>
+        <span class="wc-de" data-de="${w.de}"></span>
+      </div>
+      <p class="wc-mean" data-ar="${w.meanAr}" data-de="${w.meanDe}"></p>
+      <p class="wc-ctx">${w.ctx}</p>
+    </div>`).join('');
+  applyLang();
+}
+
+function setLang(l){
+  lang = l;
+  document.getElementById('lang-ar').classList.toggle('on', l === 'ar');
+  document.getElementById('lang-de').classList.toggle('on', l === 'de');
+  applyLang();
+}
+
+function applyLang(){
+  document.querySelectorAll('#review-list .wc-mean').forEach(el => {
+    el.textContent = el.dataset[lang];
+    el.style.direction = lang === 'de' ? 'ltr' : 'rtl';
+    el.style.textAlign = lang === 'de' ? 'left' : 'right';
+  });
+  document.querySelectorAll('#review-list .wc-de').forEach(el => {
+    el.textContent = lang === 'de' ? '' : el.dataset.de;
+  });
+  document.getElementById('hadith-note').textContent = lang === 'de'
+    ? 'Hadith – daraus stammen die Wörter „المَرْء" und „يُخالِل"'
+    : 'حديث شريف — ومنه جاءت كلمتا «المَرْء» و«يُخالِل»';
+}
+
+function goExplain(id){
+  go('review');
+  const card = document.getElementById('rev-' + id);
+  setTimeout(() => {
+    card.scrollIntoView({behavior:'smooth', block:'center'});
+    card.classList.add('flash');
+    setTimeout(() => card.classList.remove('flash'), 2600);
+  }, 350);
+}
+
+/* ==================== النطق ==================== */
+const clips = {};
+WORDS.forEach(w => {
+  if(!w.audio) return;
+  const a = new Audio(w.audio);
+  a.preload = 'auto';
+  clips[w.id] = a;
+});
+
+let playing = null;
+
+const senClips = {};
+SENTENCES.forEach(s => {
+  const a = new Audio(s.audio);
+  a.preload = 'auto';
+  senClips[s.id] = a;
+});
+
+function playClip(clip, btn, fallbackText){
+  if(playing){ playing.pause(); playing.currentTime = 0; }
+  document.querySelectorAll('.speak.playing').forEach(b => b.classList.remove('playing'));
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+
+  if(!clip){ if(fallbackText) speakFallback(fallbackText); return; }
+
+  clip.currentTime = 0;
+  playing = clip;
+  if(btn) btn.classList.add('playing');
+
+  const done = () => { if(btn) btn.classList.remove('playing'); };
+  clip.onended = done;
+  clip.onerror = () => { done(); if(fallbackText) speakFallback(fallbackText); };
+
+  const p = clip.play();
+  if(p && p.catch) p.catch(() => { done(); if(fallbackText) speakFallback(fallbackText); });
+}
+
+function playSentence(){
+  const s = SENTENCES[i2];
+  if(s) playClip(senClips[s.id], document.getElementById('s-speak'), s.words.join(' '));
+}
+
+function speakFallback(text){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ar-SA';
+  u.rate = 0.8;
+  speechSynthesis.speak(u);
+}
+
+function playWord(id, btn){
+  const w = WORDS.find(x => x.id === id);
+  if(!w) return;
+  playClip(clips[id], btn, w.word);
+}
+
+function speakCurrent(){
+  if(queue[idx]) playWord(queue[idx].id, document.getElementById('q-speak'));
+}
+
+/* ==================== الأصوات ==================== */
+let ac = null;
+function audio(){
+  if(!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+  if(ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function tone(freq, start, dur, type = 'sine', vol = 0.18){
+  const c = audio(), o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.value = freq;
+  o.connect(g); g.connect(c.destination);
+  const t = c.currentTime + start;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function sndCorrect(){ [660,880,1174].forEach((f,i) => tone(f, i*0.09, 0.28, 'triangle', 0.16)); }
+function sndWrong(){ tone(300, 0, 0.16, 'sawtooth', 0.10); tone(200, 0.14, 0.24, 'sawtooth', 0.10); }
+function sndFanfare(){
+  [523,659,784,1046,1318].forEach((f,i) => tone(f, i*0.13, 0.5, 'triangle', 0.15));
+  applause(0.6);
+}
+function applause(delay){
+  try{
+    const c = audio(), dur = 1.8;
+    const buf = c.createBuffer(1, c.sampleRate * dur, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for(let i = 0; i < d.length; i++){
+      const env = Math.min(1, i / (c.sampleRate * 0.12)) * Math.pow(1 - i / d.length, 1.4);
+      d[i] = (Math.random() * 2 - 1) * env * (Math.random() > 0.986 ? 1 : 0.22);
+    }
+    const src = c.createBufferSource(); src.buffer = buf;
+    const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1600; f.Q.value = 0.7;
+    const g = c.createGain(); g.gain.value = 0.28;
+    src.connect(f); f.connect(g); g.connect(c.destination);
+    src.start(c.currentTime + delay);
+  }catch(e){}
+}
+
+/* ==================== الاحتفال ==================== */
+function confetti(count = 26, emojis = ['🎉','⭐','✨','🌟','🎊']){
+  const box = document.getElementById('confetti');
+  for(let i = 0; i < count; i++){
+    const s = document.createElement('span');
+    s.className = 'conf';
+    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.right = Math.random() * 100 + '%';
+    s.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+    s.style.animationDelay = (Math.random() * 0.4) + 's';
+    box.appendChild(s);
+    setTimeout(() => s.remove(), 3600);
+  }
+}
+
+/* ==================== التمرين ==================== */
+function shuffle(a){
+  const b = a.slice();
+  for(let i = b.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+function startExercise(onlyMissed){
+  queue = onlyMissed && missed.length ? WORDS.filter(w => missed.includes(w.id)) : WORDS.slice();
+  idx = 0; score = 0; missed = []; locked = false;
+  go('exercise');
+  render();
+}
+
+function render(){
+  locked = false; tries = 0;
+  const w = queue[idx];
+  document.getElementById('q-word').textContent = w.word;
+  document.getElementById('q-ctx').textContent = w.ctx;
+  document.getElementById('meta-count').textContent = `الكلمة ${toAr(idx+1)} من ${toAr(queue.length)}`;
+  document.getElementById('meta-score').textContent = `النقاط: ${toAr(score)}`;
+  document.getElementById('bar-fill').style.width = (idx / queue.length * 100) + '%';
+  document.getElementById('feedback').innerHTML = '';
+
+  const box = document.getElementById('options');
+  box.innerHTML = '';
+  shuffle(w.options).forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = opt;
+    b.onclick = () => answer(b, opt, w);
+    box.appendChild(b);
+  });
+  refreshDe();
+}
+
+function answer(btn, opt, w){
+  if(locked) return;
+
+  if(opt === w.correct){
+    locked = true;
+    btn.classList.add('correct');
+    document.querySelectorAll('#options .opt').forEach(b => b.disabled = true);
+    if(tries === 0) score++;
+    sndCorrect();
+    confetti(18);
+    const praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+    document.getElementById('feedback').innerHTML =
+      `<span class="fb-text ok">${praise} 🎉</span>`;
+    document.getElementById('meta-score').textContent = `النقاط: ${toAr(score)}`;
+    setTimeout(next, 1500);
+    return;
+  }
+
+  tries++;
+  if(!missed.includes(w.id)) missed.push(w.id);
+  btn.classList.add('wrong');
+  btn.disabled = true;
+  sndWrong();
+
+  if(tries >= 2){
+    locked = true;
+    document.querySelectorAll('#options .opt').forEach(b => {
+      b.disabled = true;
+      if(b.textContent === w.correct) b.classList.add('correct');
+    });
+    document.getElementById('feedback').innerHTML = `
+      <span class="fb-text no">Kein Problem! 📖</span>
+      <span class="fb-hint">Schau dir die Erklärung an, dann geht es weiter.</span>
+      <span class="btn-row" style="margin-top:6px">
+        <button class="btn btn-teal" onclick="goExplain('${w.id}')">📖 zur Erklärung</button>
+        <button class="btn btn-gold" onclick="next()">التالي ←</button>
+      </span>`;
+  }else{
+    const msg = ENCOURAGE[Math.floor(Math.random() * ENCOURAGE.length)];
+    document.getElementById('feedback').innerHTML = `<span class="fb-text no">${msg}</span>`;
+  }
+}
+
+function next(){
+  idx++;
+  if(idx >= queue.length) finish();
+  else render();
+}
+
+/* ==================== التمرين الثاني: ترتيب الجُمَل ==================== */
+let i2 = 0, score2 = 0, slots = [], bank = [], wrong2 = 0, done2 = false, needReview = [];
+
+function startArrange(){
+  i2 = 0; score2 = 0; needReview = [];
+  go('exercise2');
+  renderArrange();
+}
+
+function renderArrange(){
+  const s = SENTENCES[i2];
+  wrong2 = 0; done2 = false;
+  slots = s.words.map(() => ({ w:null, ok:false }));
+  bank = shuffle(s.words);
+
+  document.getElementById('meta2-count').textContent = `الجملة ${toAr(i2+1)} من ${toAr(SENTENCES.length)}`;
+  document.getElementById('meta2-score').textContent = `النقاط: ${toAr(score2)}`;
+  document.getElementById('bar2-fill').style.width = (i2 / SENTENCES.length * 100) + '%';
+  document.getElementById('feedback2').innerHTML = '';
+  drawArrange();
+  refreshDe();
+}
+
+function drawArrange(){
+  const slotBox = document.getElementById('slots');
+  slotBox.innerHTML = '';
+  slots.forEach((sl, i) => {
+    const d = document.createElement('button');
+    d.className = 'slot' + (sl.w ? ' filled' : '') + (sl.ok ? ' ok' : '');
+    d.textContent = sl.w || '';
+    d.onclick = () => takeBack(i);
+    slotBox.appendChild(d);
+  });
+
+  const bankBox = document.getElementById('bank');
+  bankBox.innerHTML = '';
+  bank.forEach((w, i) => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = w;
+    b.onclick = () => placeWord(i);
+    bankBox.appendChild(b);
+  });
+}
+
+function placeWord(bankIndex){
+  if(done2) return;
+  const target = slots.findIndex(sl => !sl.w);
+  if(target === -1) return;
+  slots[target].w = bank[bankIndex];
+  bank.splice(bankIndex, 1);
+  tone(520, 0, 0.09, 'sine', 0.07);
+  drawArrange();
+  if(slots.every(sl => sl.w)) setTimeout(checkArrange, 320);
+}
+
+function takeBack(i){
+  if(done2 || slots[i].ok || !slots[i].w) return;
+  bank.push(slots[i].w);
+  slots[i].w = null;
+  drawArrange();
+}
+
+function checkArrange(){
+  const s = SENTENCES[i2];
+  let allOk = true;
+
+  slots.forEach((sl, i) => {
+    if(sl.w === s.words[i]) sl.ok = true;
+    else allOk = false;
+  });
+
+  if(allOk){
+    done2 = true;
+    if(wrong2 === 0) score2++;
+    else if(!needReview.includes(s.id)) needReview.push(s.id);
+
+    drawArrange();
+    sndCorrect();
+    confetti(22);
+    const praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+    document.getElementById('meta2-score').textContent = `النقاط: ${toAr(score2)}`;
+    document.getElementById('feedback2').innerHTML =
+      `<span class="fb-text ok">${praise} 🎉</span>
+       <span class="fb-hint">${s.words.join(' ')}</span>`;
+    setTimeout(() => playClip(senClips[s.id], document.getElementById('s-speak'), s.words.join(' ')), 700);
+    setTimeout(nextArrange, 3200);
+    return;
+  }
+
+  wrong2++;
+  if(!needReview.includes(s.id)) needReview.push(s.id);
+
+  slots.forEach(sl => {
+    if(!sl.ok && sl.w){ bank.push(sl.w); sl.w = null; }
+  });
+
+  sndWrong();
+  drawArrange();
+  const box = document.getElementById('slots');
+  box.classList.add('shake');
+  setTimeout(() => box.classList.remove('shake'), 450);
+
+  const kept = slots.filter(sl => sl.ok).length;
+  const msg = ENCOURAGE[Math.floor(Math.random() * ENCOURAGE.length)];
+  document.getElementById('feedback2').innerHTML = `
+    <span class="fb-text no">${msg}</span>
+    <span class="fb-hint">${kept ? `الكَلِماتُ الخَضْراءُ في مَكانِها الصَّحيح — أَكْمِلِ الباقي` : `اسْتَمِعْ إلى الجُمْلَةِ 🔊 ثُمَّ حاوِلْ مِنْ جَديد`}</span>`;
+}
+
+function nextArrange(){
+  i2++;
+  if(i2 >= SENTENCES.length) finishArrange();
+  else renderArrange();
+}
+
+function finishArrange(){
+  document.getElementById('bar2-fill').style.width = '100%';
+  const total = SENTENCES.length;
+  const stars = score2 === total ? 3 : score2 >= 2 ? 2 : 1;
+
+  document.getElementById('res-title').textContent =
+    stars === 3 ? 'ما شاءَ الله! 🏆' : stars === 2 ? 'أَحْسَنْتَ! 👏' : 'بِدايَةٌ طَيِّبَة 🌱';
+  document.getElementById('res-score').textContent =
+    `رَتَّبْتَ ${toAr(score2)} مِنْ ${toAr(total)} جُمَلٍ مِنَ المَرَّةِ الأولى`;
+  document.getElementById('res-msg').textContent =
+    stars === 3 ? 'تَرْكيبُ الجُمَلِ عِنْدَكَ مُمْتاز — Perfekt! 🌟'
+    : stars === 2 ? 'قَريبٌ جِدًّا! أَعِدِ التَّمْرينَ لِتَنالَ ثَلاثَ نُجوم.'
+    : 'اسْتَمِعْ إلى الجُمَلِ جَيِّدًا ثُمَّ أَعِدِ المُحاوَلَة — سَتَتَحَسَّن! 💪';
+
+  ['s1','s2','s3'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.classList.remove('lit');
+    if(i < stars) setTimeout(() => { el.classList.add('lit'); tone(700 + i*220, 0, 0.35, 'triangle', 0.15); }, 450 + i * 480);
+  });
+
+  document.getElementById('res-missed').innerHTML = needReview.length ? `
+    <div class="missed">
+      <b>جُمَلٌ تَحْتاجُ مُراجَعَة:</b>
+      ${needReview.map(id => `<span style="font-size:1.05rem">${SENTENCES.find(s => s.id === id).words.join(' ')}</span>`).join('')}
+    </div>` : '';
+
+  document.getElementById('res-buttons').innerHTML = `
+    <button class="btn btn-gold" onclick="startArrange()">🔁 أَعِدِ التَّمْرينَ الثاني</button>
+    <button class="btn btn-teal" onclick="startQuiz()">🎯 التَّمْرينُ الثالث</button>
+    <button class="btn btn-ghost" onclick="startExercise(false)">✏️ التَّمْرينُ الأوَّل</button>
+    <button class="btn btn-ghost" onclick="go('home')">🏠 الرَّئيسِيَّة</button>`;
+
+  go('result');
+  setTimeout(() => {
+    if(stars === 3){ sndFanfare(); confetti(60, ['🎉','⭐','🌟','✨','🎊','🥳','🏆']); }
+    else if(stars === 2){ sndFanfare(); confetti(32); }
+    else tone(523, 0, 0.4, 'triangle', 0.14);
+  }, 1900);
+}
+
+/* ==================== الشرح بالألمانية ==================== */
+let deOn = false;
+
+function toggleDe(){
+  deOn = !deOn;
+  document.querySelectorAll('.de-btn').forEach(b => b.classList.toggle('on', deOn));
+  refreshDe();
+}
+
+function deText1(){
+  const w = queue[idx];
+  if(!w) return '';
+  return `<b>Übung 1 – Was bedeutet das Wort?</b>
+    Frage ${idx+1} von ${queue.length}: Was bedeutet das Wort „${w.word}"?
+    Tippe auf die richtige Bedeutung. Mit 🔊 hörst du das Wort von deinem Lehrer.
+    Wenn du dich vertippst, versuch es einfach nochmal.`;
+}
+
+function deText2(){
+  const s = SENTENCES[i2];
+  if(!s) return '';
+  return `<b>Übung 2 – Sätze ordnen</b>
+    Satz ${i2+1} von ${SENTENCES.length}: Bringe die ${s.words.length} Wörter in die richtige Reihenfolge.
+    Arabisch beginnt rechts! Tippe ein Wort an, um es einzusetzen – tippe es im Feld an, um es zurückzunehmen.
+    Mit 🔊 hörst du den ganzen Satz.<br>
+    <span style="opacity:.85">Bedeutung: ${s.de}</span>`;
+}
+
+function deText3(){
+  const q = QUIZ[i3];
+  if(!q) return '';
+  return `<b>Übung 3 – Das passende Wort wählen</b>
+    Frage ${i3+1} von ${QUIZ.length}: ${q.de}`;
+}
+
+function refreshDe(){
+  const texts = {1:deText1, 2:deText2, 3:deText3};
+  [1,2,3].forEach(n => {
+    const p = document.getElementById('de-panel' + n);
+    if(!p) return;
+    p.innerHTML = texts[n]();
+    p.style.display = deOn ? 'block' : 'none';
+  });
+}
+
+/* ==================== التمرين الثالث: اختر الكلمة المناسبة ==================== */
+let i3 = 0, score3 = 0, tries3 = 0, locked3 = false, missed3 = [];
+
+function startQuiz(){
+  i3 = 0; score3 = 0; missed3 = [];
+  go('exercise3');
+  renderQuiz();
+}
+
+function renderQuiz(){
+  locked3 = false; tries3 = 0;
+  const q = QUIZ[i3];
+  document.getElementById('q3-type').textContent = q.type;
+  document.getElementById('q3-prompt').textContent = q.prompt;
+  document.getElementById('meta3-count').textContent = `السؤال ${toAr(i3+1)} من ${toAr(QUIZ.length)}`;
+  document.getElementById('meta3-score').textContent = `النقاط: ${toAr(score3)}`;
+  document.getElementById('bar3-fill').style.width = (i3 / QUIZ.length * 100) + '%';
+  document.getElementById('feedback3').innerHTML = '';
+
+  const box = document.getElementById('options3');
+  box.innerHTML = '';
+  shuffle(q.options).forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = opt;
+    b.onclick = () => answerQuiz(b, opt, q);
+    box.appendChild(b);
+  });
+  refreshDe();
+}
+
+function answerQuiz(btn, opt, q){
+  if(locked3) return;
+
+  if(opt === q.correct){
+    locked3 = true;
+    btn.classList.add('correct');
+    document.querySelectorAll('#options3 .opt').forEach(b => b.disabled = true);
+    if(tries3 === 0) score3++;
+    sndCorrect();
+    confetti(18);
+    const praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+    document.getElementById('meta3-score').textContent = `النقاط: ${toAr(score3)}`;
+    document.getElementById('feedback3').innerHTML = `<span class="fb-text ok">${praise} 🎉</span>`;
+    setTimeout(nextQuiz, 1500);
+    return;
+  }
+
+  tries3++;
+  if(!missed3.includes(q.id)) missed3.push(q.id);
+  btn.classList.add('wrong');
+  btn.disabled = true;
+  sndWrong();
+
+  if(tries3 >= 2){
+    locked3 = true;
+    document.querySelectorAll('#options3 .opt').forEach(b => {
+      b.disabled = true;
+      if(b.textContent === q.correct) b.classList.add('correct');
+    });
+    document.getElementById('feedback3').innerHTML = `
+      <span class="fb-text no">Kein Problem! 👇</span>
+      <span class="fb-hint">الإجابةُ الصَّحيحَة: <b>${q.correct}</b></span>
+      <span class="btn-row" style="margin-top:6px">
+        <button class="btn btn-gold" onclick="nextQuiz()">التالي ←</button>
+      </span>`;
+  }else{
+    const msg = ENCOURAGE[Math.floor(Math.random() * ENCOURAGE.length)];
+    document.getElementById('feedback3').innerHTML = `<span class="fb-text no">${msg}</span>`;
+  }
+}
+
+function nextQuiz(){
+  i3++;
+  if(i3 >= QUIZ.length) finishQuiz();
+  else renderQuiz();
+}
+
+function finishQuiz(){
+  document.getElementById('bar3-fill').style.width = '100%';
+  const total = QUIZ.length;
+  const stars = score3 === total ? 3 : score3 >= 2 ? 2 : 1;
+
+  document.getElementById('res-title').textContent =
+    stars === 3 ? 'ما شاءَ الله! 🏆' : stars === 2 ? 'أَحْسَنْتَ! 👏' : 'بِدايَةٌ طَيِّبَة 🌱';
+  document.getElementById('res-score').textContent =
+    `أَجَبْتَ عَنْ ${toAr(score3)} مِنْ ${toAr(total)} أَسْئِلَةٍ مِنَ المَرَّةِ الأولى`;
+  document.getElementById('res-msg').textContent =
+    stars === 3 ? 'أَتْقَنْتَ المَعْنى والضِّدَّ والجَمْع — Perfekt! 🌟'
+    : stars === 2 ? 'قَريبٌ جِدًّا مِنَ الإتْقان، انْتَبِهْ لِنَوْعِ السُّؤال.'
+    : 'راجِعِ الكَلِماتِ ثُمَّ أَعِدِ المُحاوَلَة 💪';
+
+  ['s1','s2','s3'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.classList.remove('lit');
+    if(i < stars) setTimeout(() => { el.classList.add('lit'); tone(700 + i*220, 0, 0.35, 'triangle', 0.15); }, 450 + i * 480);
+  });
+
+  document.getElementById('res-missed').innerHTML = missed3.length ? `
+    <div class="missed">
+      <b>أَسْئِلَةٌ تَحْتاجُ مُراجَعَة:</b>
+      ${missed3.map(id => `<span style="font-size:1.05rem">${QUIZ.find(q => q.id === id).prompt}</span>`).join('')}
+    </div>` : '';
+
+  document.getElementById('res-buttons').innerHTML = `
+    <button class="btn btn-gold" onclick="startQuiz()">🔁 أَعِدِ التَّمْرينَ الثالث</button>
+    <button class="btn btn-teal" onclick="startExercise(false)">✏️ التَّمْرينُ الأوَّل</button>
+    <button class="btn btn-ghost" onclick="startArrange()">🧩 التَّمْرينُ الثاني</button>
+    <button class="btn btn-ghost" onclick="go('home')">🏠 الرَّئيسِيَّة</button>`;
+
+  go('result');
+  setTimeout(() => {
+    if(stars === 3){ sndFanfare(); confetti(60, ['🎉','⭐','🌟','✨','🎊','🥳','🏆']); }
+    else if(stars === 2){ sndFanfare(); confetti(32); }
+    else tone(523, 0, 0.4, 'triangle', 0.14);
+  }, 1900);
+}
+
+/* ==================== النتيجة ==================== */
+function finish(){
+  document.getElementById('bar-fill').style.width = '100%';
+  const total = queue.length;
+  const pct = score / total;
+  const stars = pct === 1 ? 3 : pct >= 0.66 ? 2 : 1;
+
+  document.getElementById('res-title').textContent =
+    stars === 3 ? 'ما شاءَ الله! 🏆' : stars === 2 ? 'أَحْسَنْتَ! 👏' : 'بِدايَةٌ طَيِّبَة 🌱';
+  document.getElementById('res-score').textContent =
+    `أَجَبْتَ عَنْ ${toAr(score)} مِنْ ${toAr(total)} مِنَ المَرَّةِ الأولى`;
+  document.getElementById('res-msg').textContent =
+    stars === 3 ? 'أَتْقَنْتَ كُلَّ الكَلِمات — Perfekt! 🌟'
+    : stars === 2 ? 'قَريبٌ جِدًّا مِنَ الإتْقان، راجِعْ ما أَخْطَأْتَ فيه.'
+    : 'راجِعِ الكَلِماتِ ثُمَّ أَعِدِ التَّمْرين — سَتَتَحَسَّنُ كَثيرًا! 💪';
+
+  ['s1','s2','s3'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.classList.remove('lit');
+    if(i < stars) setTimeout(() => { el.classList.add('lit'); tone(700 + i*220, 0, 0.35, 'triangle', 0.15); }, 450 + i * 480);
+  });
+
+  const missBox = document.getElementById('res-missed');
+  missBox.innerHTML = missed.length ? `
+    <div class="missed">
+      <b>كَلِماتٌ تَحْتاجُ مُراجَعَة:</b>
+      ${missed.map(id => `<span>${WORDS.find(w => w.id === id).word}</span>`).join('')}
+    </div>` : '';
+
+  const btns = document.getElementById('res-buttons');
+  btns.innerHTML = `
+    ${missed.length ? `<button class="btn btn-gold" onclick="startExercise(true)">🔁 أَعِدِ الكَلِماتِ الَّتي أَخْطَأْتُ فيها</button>` : ''}
+    <button class="btn btn-teal" onclick="startArrange()">🧩 التَّمْرينُ الثاني</button>
+    <button class="btn btn-ghost" onclick="startExercise(false)">✏️ أَعِدْ هذا التَّمْرين</button>
+    <button class="btn btn-ghost" onclick="go('review')">📖 المُراجَعة</button>
+    <button class="btn btn-ghost" onclick="go('home')">🏠 الرَّئيسِيَّة</button>`;
+
+  go('result');
+  setTimeout(() => {
+    if(stars === 3){ sndFanfare(); confetti(60, ['🎉','⭐','🌟','✨','🎊','🥳','🏆']); }
+    else if(stars === 2){ sndFanfare(); confetti(32); }
+    else tone(523, 0, 0.4, 'triangle', 0.14);
+  }, 1900);
+}
+
+/* ==================== البدء ==================== */
+buildReview();
+document.addEventListener('click', () => { try{ audio(); }catch(e){} }, {once:true});
+</script>
+</body>
+</html>
